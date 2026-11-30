@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgerflow-reconciliation"
+version = "0.1.0"
+description = "LedgerFlow settlement ingestion and reconciliation"
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.2,<4", "fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "httpx>=0.28,<1"]
+
+[project.scripts]
+ledgerflow-reconcile = "ledgerflow_reconciliation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: requires PostgreSQL with LedgerFlow migrations"]
+
+[tool.coverage.run]
+source = ["ledgerflow_reconciliation"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70

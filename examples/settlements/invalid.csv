@@ -1,0 +1,2 @@
+settlement_id,transaction_id,transaction_type,amount_minor,currency,settlement_date,provider_reference
+sample-invalid,not-a-uuid,game_purchase,59.99,ZZZ,2026/10/28,

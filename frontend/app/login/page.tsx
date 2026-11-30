@@ -1,0 +1,11 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { LockKeyhole } from "lucide-react";
+import { api } from "@/lib/api";
+
+export default function LoginPage() {
+  const router=useRouter(); const [email,setEmail]=useState("operator@ledgerflow.test"); const [password,setPassword]=useState("ledgerflow-demo-operator"); const [error,setError]=useState(""); const [loading,setLoading]=useState(false);
+  const submit=async(e:React.FormEvent)=>{e.preventDefault();setLoading(true);setError("");try{const result=await api<{user:{csrf_token:string}}>("/auth/login",{method:"POST",body:JSON.stringify({email,password})});sessionStorage.setItem("csrf_token",result.user.csrf_token);router.replace("/");}catch(err){setError(err instanceof Error?err.message:"Sign in failed");}finally{setLoading(false)}};
+  return <main className="grid min-h-screen place-items-center px-4"><div className="w-full max-w-md"><div className="mb-8 text-center"><div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint text-xl font-black text-ink">LF</div><p className="eyebrow mt-5">Controlled access</p><h1 className="mt-2 text-3xl font-bold tracking-tight">Operations workspace</h1><p className="mt-2 text-sm text-slate-400">Review transaction processing, settlements, and financial exceptions.</p></div><form onSubmit={submit} className="panel p-6 sm:p-8"><label className="text-xs font-semibold text-slate-300">Email<input aria-label="Email" className="input mt-2" type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label className="mt-5 block text-xs font-semibold text-slate-300">Password<input aria-label="Password" className="input mt-2" type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label>{error&&<p role="alert" className="mt-4 rounded-xl border border-coral/30 bg-coral/10 p-3 text-sm text-coral">{error}</p>}<button disabled={loading} className="button mt-6 w-full"><LockKeyhole size={16}/>{loading?"Signing in…":"Sign in securely"}</button><p className="mt-5 text-center text-xs leading-5 text-slate-500">Local demo credentials are environment-configured and must be replaced outside development.</p></form></div></main>;
+}

@@ -1,0 +1,13 @@
+DROP TRIGGER IF EXISTS ledger_posting_balance_at_commit ON ledger_postings;
+DROP FUNCTION IF EXISTS verify_ledger_posting_balance();
+DROP TRIGGER IF EXISTS ledger_entries_immutable ON ledger_entries;
+DROP TRIGGER IF EXISTS ledger_postings_immutable ON ledger_postings;
+DROP FUNCTION IF EXISTS reject_ledger_mutation();
+DELETE FROM ledger_accounts WHERE code IN ('SETTLEMENT_RECEIVABLE_USD', 'MARKETPLACE_REVENUE_USD');
+DROP TABLE IF EXISTS dead_letter_events;
+ALTER TABLE ledger_postings DROP CONSTRAINT IF EXISTS ledger_postings_balanced_totals;
+ALTER TABLE ledger_postings DROP COLUMN IF EXISTS credit_total_minor, DROP COLUMN IF EXISTS debit_total_minor, DROP COLUMN IF EXISTS currency;
+DROP INDEX IF EXISTS uq_transaction_events_event_id;
+ALTER TABLE transaction_events DROP COLUMN IF EXISTS event_id;
+DROP INDEX IF EXISTS idx_outbox_claimable;
+ALTER TABLE outbox_events DROP COLUMN IF EXISTS next_attempt_at, DROP COLUMN IF EXISTS claimed_until, DROP COLUMN IF EXISTS claimed_by;
