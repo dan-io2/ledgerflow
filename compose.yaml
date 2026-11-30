@@ -211,7 +211,7 @@ services:
     environment:
       PLAYWRIGHT_BASE_URL: http://frontend:3000
     entrypoint: ["/bin/bash", "-lc"]
-    command: ["corepack enable && pnpm install --frozen-lockfile && pnpm test:e2e"]
+    command: ["npm install --global pnpm@10 && pnpm install --frozen-lockfile && pnpm test:e2e"]
     depends_on:
       frontend:
         condition: service_healthy
